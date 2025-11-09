@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jaguari Arena Society</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2ecc71;
+            --primary-dark: #27ae60;
+            --secondary: #3498db;
+            --dark: #2c3e50;
+            --light: #ecf0f1;
+            --danger: #e74c3c;
+            --warning: #f39c12;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        header {
+            background-color: var(--dark);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-img {
+            height: 50px;
+            width: auto;
+            object-fit: contain;
+        }
+        
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+        
+        nav ul li a:hover {
+            color: var(--primary);
+        }
+        
+        .hero {
+            background: linear-gradient(rgba(44, 62, 80, 0.8), rgba(44, 62, 80, 0.8)), url('https://images.unsplash.com/photo-1575361204480-aadea25e6e68?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 8rem 0 4rem;
+            text-align: center;
+            margin-top: 70px;
+        }
+        
+        .hero h1 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hero p {
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+        
+        /* LETREIRO VERDE - AGORA ANTES DA SEÇÃO DO CAMPO */
+        .info-marquee {
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+            color: white;
+            padding: 1rem;
+            margin: 0 auto 3rem;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(39, 174, 96, 0.3);
+            max-width: 1000px;
+            border: 2px solid #219653;
+        }
+        
+        .marquee-content {
+            display: flex;
+            animation: marquee 25s linear infinite;
+        }
+        
+        .marquee-item {
+            padding: 0 2rem;
+            white-space: nowrap;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+        
+        .marquee-item i {
+            margin-right: 0.5rem;
+        }
+        
+        @keyframes marquee {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            font-size: 0.9rem;
+        }
+        
+        .btn:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+        
+        .btn-secondary {
+            background-color: var(--secondary);
+        }
+        
+        .btn-secondary:hover {
+            background-color: #2980b9;
+        }
+        
+        .btn-small {
+            padding: 0.5rem 1rem;
+            font-size: 0.8rem;
+        }
+        
+        .section {
+            padding: 3rem 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--dark);
+            font-size: 1.8rem;
+        }
+        
+        .field-card {
+            background-color: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            max-width: 600px;
+            margin: 0 auto;
+            transition: transform 0.3s;
+        }
+        
+        .field-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .field-image {
+            height: 250px;
+            background-color: #ddd;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .field-info {
+            padding: 1.5rem;
+            text-align: center;
+        }
+        
+        .field-info h3 {
+            margin-bottom: 1rem;
+            color: var(--dark);
+            font-size: 1.5rem;
+        }
+        
+        .field-info p {
+            color: #666;
+            margin-bottom: 1.5rem;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+        
+        .field-price {
+            font-weight: bold;
+            color: var(--primary);
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .booking-form {
+            background-color: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            color: var(--dark);
+            font-size: 0.9rem;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            transition: border-color 0.3s;
+        }
+        
+        .form-control:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(46, 204, 113, 0.2);
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .form-row .form-group {
+            flex: 1;
+        }
+        
+        .time-slots {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+        
+        .time-slot {
+            padding: 0.7rem;
+            text-align: center;
+            background-color: #f8f9fa;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+            font-size: 0.8rem;
+        }
+        
+        .time-slot:hover {
+            background-color: #e9ecef;
+            transform: translateY(-2px);
+        }
+        
+        .time-slot.selected {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .time-slot.unavailable {
+            background-color: #e74c3c;
+            color: white;
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+        
+        .payment-methods {
+            display: flex;
+            gap: 0.8rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .payment-method {
+            flex: 1;
+            min-width: 100px;
+            text-align: center;
+            padding: 1rem;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            background-color: #f9f9f9;
+        }
+        
+        .payment-method:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+        
+        .payment-method.selected {
+            border-color: var(--primary);
+            background-color: rgba(46, 204, 113, 0.1);
+            transform: translateY(-2px);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .payment-icon {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+        
+        .confirmation {
+            text-align: center;
+            padding: 2rem 1rem;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .confirmation-icon {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        .admin-panel {
+            background-color: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .admin-section {
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.2rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .admin-section h3 {
+            margin-bottom: 1rem;
+            color: var(--dark);
+            font-size: 1.2rem;
+        }
+        
+        .password-form {
+            background-color: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            max-width: 400px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .password-form h3 {
+            margin-bottom: 1.2rem;
+            color: var(--dark);
+            font-size: 1.3rem;
+        }
+        
+        /* Estilos para relatórios no Admin */
+        .dashboard-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .dashboard-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.2rem;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            text-align: center;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .dashboard-card h3 {
+            font-size: 0.8rem;
+            color: #666;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+        }
+        
+        .dashboard-card .value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--dark);
+        }
+        
+        .dashboard-card .subtitle {
+            font-size: 0.7rem;
+            color: #888;
+            margin-top: 0.5rem;
+        }
+        
+        .reservations-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+            font-size: 0.8rem;
+        }
+        
+        .reservations-table th,
+        .reservations-table td {
+            padding: 0.6rem;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .reservations-table th {
+            background-color: #f8f9fa;
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        .reservations-table tr:hover {
+            background-color: #f8f9fa;
+        }
+        
+        .status-badge {
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+        
+        .status-confirmed {
+            background-color: rgba(46, 204, 113, 0.1);
+            color: var(--primary-dark);
+        }
+        
+        .status-pending {
+            background-color: rgba(243, 156, 18, 0.1);
+            color: var(--warning);
+        }
+        
+        .chart-container {
+            background: white;
+            border-radius: 12px;
+            padding: 1.2rem;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            margin-bottom: 1.5rem;
+        }
+        
+        .chart-placeholder {
+            height: 150px;
+            background: linear-gradient(45deg, #f8f9fa, #e9ecef);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+        
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+        
+        .whatsapp-float {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #25D366;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            z-index: 1000;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.4);
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .success-message {
+            background-color: rgba(46, 204, 113, 0.1);
+            border: 1px solid var(--primary);
+            color: var(--primary-dark);
+            padding: 0.6rem;
+            border-radius: 4px;
+            margin-top: 1rem;
+            text-align: center;
+            font-size: 0.8rem;
+        }
+        
+        /* Mobile Styles */
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 10px;
+            }
+            
+            .menu-toggle {
+                display: block;
+            }
+            
+            nav {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: var(--dark);
+                display: none;
+            }
+            
+            nav.active {
+                display: block;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                padding: 1rem;
+            }
+            
+            nav ul li {
+                margin: 0.5rem 0;
+            }
+            
+            .hero {
+                padding: 6rem 0 3rem;
+                margin-top: 60px;
+            }
+            
+            .hero h1 {
+                font-size: 1.6rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+            
+            .payment-methods {
+                flex-direction: column;
+            }
+            
+            .payment-method {
+                min-width: auto;
+            }
+            
+            .logo-img {
+                height: 40px;
+            }
+            
+            .dashboard-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .reservations-table {
+                font-size: 0.7rem;
+            }
+            
+            .marquee-item {
+                font-size: 0.8rem;
+                padding: 0 1rem;
+            }
+            
+            .section {
+                padding: 2rem 0;
+            }
+            
+            .section-title {
+                font-size: 1.5rem;
+            }
+            
+            .info-marquee {
+                margin: 0 auto 2rem;
+                padding: 0.8rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.4rem;
+            }
+            
+            .time-slots {
+                grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+            }
+            
+            .time-slot {
+                padding: 0.6rem;
+                font-size: 0.7rem;
+            }
+            
+            .marquee-item {
+                font-size: 0.7rem;
+                padding: 0 0.8rem;
+            }
+            
+            .info-marquee {
+                padding: 0.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Botão flutuante do WhatsApp -->
+    <a href="https://wa.me/55112988461978?text=Olá,%20gostaria%20de%20alugar%20um%20campo%20society" class="whatsapp-float" target="_blank" id="whatsappFloat">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo-container">
+                    <img class="logo-img" src="ag.gif" alt="Jaguari Arena Society">
+                </div>
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <nav id="mainNav">
+                    <ul>
+                        <li><a href="#home">Início</a></li>
+                        <li><a href="#field">Campo</a></li>
+                        <li><a href="#booking">Reservar</a></li>
+                        <li><a href="#" id="adminTab">Admin</a></li>
+                        <li><a href="#contact">Contato</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Alugue nosso campo society com facilidade</h1>
+            <p>Reserve online, pague de forma segura e receba confirmação instantânea via WhatsApp</p>
+            <a href="#booking" class="btn">Reservar Agora</a>
+        </div>
+    </section>
+
+    <!-- LETREIRO VERDE - AGORA AQUI (ANTES DA SEÇÃO DO CAMPO) -->
+    <div class="container">
+        <div class="info-marquee">
+            <div class="marquee-content">
+                <div class="marquee-item"><i class="fas fa-futbol"></i> Campo Society Premium - R$ 150/hora</div>
+                <div class="marquee-item"><i class="fas fa-bolt"></i> Iluminação LED - Jogue até as 22h</div>
+                <div class="marquee-item"><i class="fas fa-calendar-check"></i> Reserve online - Confirmação Rápida</div>
+                <div class="marquee-item"><i class="fab fa-whatsapp"></i> WhatsApp: (12) 98846-1978</div>
+                <div class="marquee-item"><i class="fas fa-shield-alt"></i> Pagamento Seguro - PIX, Cartão ou Dinheiro</div>
+            </div>
+        </div>
+    </div>
+
+    <section class="section" id="field">
+        <div class="container">
+            <h2 class="section-title">Nosso Campo</h2>
+            <div class="field-card">
+                <div class="field-image" style="background-image: url('https://images.unsplash.com/photo-1556056504-5c7696c4c28d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80')"></div>
+                <div class="field-info">
+                    <h3>Campo Society Jaguari</h3>
+                    <p>Campo society de alta qualidade com grama sintética de última geração, iluminação LED, vestiários completos e área de descanso. Ideal para partidas com amigos, campeonatos e eventos corporativos.</p>
+                    <div class="field-price">R$ 150/hora</div>
+                    <a href="#booking" class="btn">Reservar Agora</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="booking">
+        <div class="container">
+            <h2 class="section-title">Reserva Online</h2>
+            <div class="booking-form">
+                <form id="bookingForm">
+                    <div class="form-group">
+                        <label for="date">Data</label>
+                        <input type="date" id="date" class="form-control" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="duration">Duração (horas)</label>
+                        <select id="duration" class="form-control" required>
+                            <option value="1">1 hora</option>
+                            <option value="2">2 horas</option>
+                            <option value="3">3 horas</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Horários Disponíveis</label>
+                        <div class="time-slots" id="timeSlots">
+                            <div class="time-slot unavailable">Selecione uma data</div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name">Nome Completo</label>
+                            <input type="text" id="name" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone">Telefone/WhatsApp</label>
+                            <input type="tel" id="phone" class="form-control" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">E-mail</label>
+                        <input type="email" id="email" class="form-control" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Forma de Pagamento</label>
+                        <div class="payment-methods" id="paymentMethods">
+                            <div class="payment-method" data-method="pix">
+                                <div class="payment-icon"><i class="fas fa-mobile-alt"></i></div>
+                                <div>PIX</div>
+                            </div>
+                            <div class="payment-method" data-method="cartao">
+                                <div class="payment-icon"><i class="fas fa-credit-card"></i></div>
+                                <div>Cartão</div>
+                            </div>
+                            <div class="payment-method" data-method="dinheiro">
+                                <div class="payment-icon"><i class="fas fa-money-bill-wave"></i></div>
+                                <div>Dinheiro</div>
+                            </div>
+                        </div>
+                        <input type="hidden" id="paymentMethod" required>
+                    </div>
+                    
+                    <button type="submit" class="btn" style="width: 100%;">Confirmar Reserva</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <section class="section hidden" id="confirmation">
+        <div class="container">
+            <div class="confirmation">
+                <div class="confirmation-icon">✅</div>
+                <h2>Reserva Confirmada!</h2>
+                <p id="confirmationDetails">Sua reserva foi realizada com sucesso.</p>
+                <p>Em instantes você receberá um link de pagamento no WhatsApp.</p>
+                <a href="#booking" class="btn" id="newBooking">Nova Reserva</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tela de Login do Admin -->
+    <section class="section hidden" id="adminLogin">
+        <div class="container">
+            <div class="password-form">
+                <h3>Acesso Administrativo</h3>
+                <div class="form-group">
+                    <label for="adminPassword">Senha</label>
+                    <input type="password" id="adminPassword" class="form-control" placeholder="Digite a senha de administrador">
+                </div>
+                <button class="btn" id="loginAdmin">Acessar</button>
+                <p id="loginError" class="hidden" style="color: var(--danger); margin-top: 1rem;">Senha incorreta!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Painel Admin (após login) -->
+    <section class="section hidden" id="adminPanel">
+        <div class="container">
+            <h2 class="section-title">Painel Administrativo</h2>
+            <div class="admin-panel">
+                <!-- Cards de Resumo -->
+                <div class="dashboard-cards">
+                    <div class="dashboard-card">
+                        <h3>Reservas Hoje</h3>
+                        <div class="value" id="todayReservations">5</div>
+                        <div class="subtitle">+2 em relação a ontem</div>
+                    </div>
+                    <div class="dashboard-card">
+                        <h3>Faturamento Dia</h3>
+                        <div class="value" id="todayRevenue">R$ 750</div>
+                        <div class="subtitle">Meta: R$ 1.000</div>
+                    </div>
+                    <div class="dashboard-card">
+                        <h3>Taxa de Ocupação</h3>
+                        <div class="value" id="occupancyRate">68%</div>
+                        <div class="subtitle">Horários ocupados</div>
+                    </div>
+                    <div class="dashboard-card">
+                        <h3>Clientes Novos</h3>
+                        <div class="value" id="newClients">3</div>
+                        <div class="subtitle">Este mês</div>
+                    </div>
+                </div>
+
+                <!-- Gráfico de Faturamento -->
+                <div class="chart-container">
+                    <h3>Faturamento dos Últimos 7 Dias</h3>
+                    <div class="chart-placeholder">
+                        📈 Gráfico de Faturamento - R$ 4.580,00 total
+                    </div>
+                </div>
+
+                <!-- Relatório de Aluguéis -->
+                <div class="admin-section">
+                    <h3>📋 Relatório de Aluguéis - Hoje</h3>
+                    <div class="table-responsive">
+                        <table class="reservations-table">
+                            <thead>
+                                <tr>
+                                    <th>Cliente</th>
+                                    <th>Horário</th>
+                                    <th>Duração</th>
+                                    <th>Valor</th>
+                                    <th>Pagamento</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="reservationsList">
+                                <!-- As reservas serão carregadas aqui -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Configurações do Sistema -->
+                <div class="admin-section">
+                    <h3>⚙️ Configurações do Sistema</h3>
+                    
+                    <div class="form-group">
+                        <label for="adminWhatsApp">Número do Admin (WhatsApp)</label>
+                        <input type="text" id="adminWhatsApp" class="form-control" placeholder="5512988461978" value="5512988461978">
+                        <small>Formato: 55DDDNUMERO (ex: 5512988461978)</small>
+                    </div>
+                    
+                    <button class="btn" id="saveWhatsApp">Salvar Número</button>
+                    <div id="whatsappSuccess" class="success-message hidden">Número salvo com sucesso!</div>
+                </div>
+                
+                <div class="admin-section">
+                    <button class="btn btn-secondary" id="logoutAdmin">
+                        <i class="fas fa-sign-out-alt"></i> Sair do Painel Admin
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="container">
+            <h3>Entre em Contato</h3>
+            <p>Telefone/WhatsApp: (12) 98846-1978</p>
+            <p>E-mail: contato@jaguariarenasociety.com</p>
+            <p>Endereço: Rua dos Esportes, 123 - São Paulo, SP</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Configurações do Admin
+            const adminPassword = "lulu16852016";
+            const defaultAdminWhatsApp = "5512988461978";
+            
+            // Elementos do DOM
+            const menuToggle = document.getElementById('menuToggle');
+            const mainNav = document.getElementById('mainNav');
+            const bookingForm = document.getElementById('bookingForm');
+            const timeSlotsContainer = document.getElementById('timeSlots');
+            const paymentMethods = document.querySelectorAll('.payment-method');
+            const paymentMethodInput = document.getElementById('paymentMethod');
+            const confirmationSection = document.getElementById('confirmation');
+            const confirmationDetails = document.getElementById('confirmationDetails');
+            const newBookingBtn = document.getElementById('newBooking');
+            const dateInput = document.getElementById('date');
+            const whatsappFloat = document.getElementById('whatsappFloat');
+            const adminLoginSection = document.getElementById('adminLogin');
+            const adminPanelSection = document.getElementById('adminPanel');
+            const adminTab = document.getElementById('adminTab');
+            const adminPasswordInput = document.getElementById('adminPassword');
+            const loginAdminBtn = document.getElementById('loginAdmin');
+            const loginError = document.getElementById('loginError');
+            const logoutAdminBtn = document.getElementById('logoutAdmin');
+            const adminWhatsAppInput = document.getElementById('adminWhatsApp');
+            const saveWhatsAppBtn = document.getElementById('saveWhatsApp');
+            const whatsappSuccess = document.getElementById('whatsappSuccess');
+            const reservationsList = document.getElementById('reservationsList');
+            const todayReservations = document.getElementById('todayReservations');
+            const todayRevenue = document.getElementById('todayRevenue');
+            const occupancyRate = document.getElementById('occupancyRate');
+            const newClients = document.getElementById('newClients');
+
+            // Menu mobile
+            menuToggle.addEventListener('click', function() {
+                mainNav.classList.toggle('active');
+            });
+
+            // Fechar menu ao clicar em um link
+            document.querySelectorAll('nav a').forEach(link => {
+                link.addEventListener('click', function() {
+                    mainNav.classList.remove('active');
+                });
+            });
+
+            // Configurar data mínima como hoje
+            const today = new Date();
+            const yyyy = today.getFullYear();
+            const mm = String(today.getMonth() + 1).padStart(2, '0');
+            const dd = String(today.getDate()).padStart(2, '0');
+            dateInput.min = `${yyyy}-${mm}-${dd}`;
+
+            // Sistema de disponibilidade por data
+            const availabilityPatterns = {
+                0: { start: 14, end: 22, unavailable: [16, 20] },
+                1: { start: 18, end: 22, unavailable: [19] },
+                2: { start: 18, end: 22, unavailable: [18, 21] },
+                3: { start: 16, end: 22, unavailable: [17, 20] },
+                4: { start: 16, end: 22, unavailable: [18] },
+                5: { start: 14, end: 22, unavailable: [16, 19, 21] },
+                6: { start: 8, end: 22, unavailable: [10, 14, 18, 20] }
+            };
+
+            // Gerar horários baseado na data selecionada
+            function generateTimeSlots(selectedDate) {
+                timeSlotsContainer.innerHTML = '';
+                
+                if (!selectedDate) {
+                    timeSlotsContainer.innerHTML = '<div class="time-slot unavailable">Selecione uma data</div>';
+                    return;
+                }
+
+                const date = new Date(selectedDate);
+                const dayOfWeek = date.getDay();
+                const pattern = availabilityPatterns[dayOfWeek] || availabilityPatterns[6];
+                
+                const startHour = pattern.start;
+                const endHour = pattern.end;
+                const unavailableHours = pattern.unavailable;
+
+                for (let hour = startHour; hour < endHour; hour++) {
+                    const timeSlot = document.createElement('div');
+                    timeSlot.className = 'time-slot';
+                    timeSlot.textContent = `${hour}:00`;
+                    timeSlot.dataset.time = `${hour}:00`;
+                    
+                    if (unavailableHours.includes(hour)) {
+                        timeSlot.classList.add('unavailable');
+                    } else {
+                        timeSlot.addEventListener('click', function() {
+                            document.querySelectorAll('.time-slot').forEach(slot => {
+                                if (!slot.classList.contains('unavailable')) {
+                                    slot.classList.remove('selected');
+                                }
+                            });
+                            this.classList.add('selected');
+                        });
+                    }
+                    
+                    timeSlotsContainer.appendChild(timeSlot);
+                }
+
+                const infoDiv = document.createElement('div');
+                infoDiv.style.gridColumn = '1 / -1';
+                infoDiv.style.textAlign = 'center';
+                infoDiv.style.fontSize = '0.8rem';
+                infoDiv.style.color = '#666';
+                infoDiv.style.marginTop = '0.5rem';
+                infoDiv.innerHTML = `Horários disponíveis: ${startHour}:00 - ${endHour}:00`;
+                timeSlotsContainer.appendChild(infoDiv);
+            }
+
+            // Event listener para mudança de data
+            dateInput.addEventListener('change', function() {
+                generateTimeSlots(this.value);
+            });
+
+            // Carregar configurações salvas
+            function loadSettings() {
+                const savedWhatsApp = localStorage.getItem('adminWhatsApp');
+                if (savedWhatsApp) {
+                    adminWhatsAppInput.value = savedWhatsApp;
+                } else {
+                    adminWhatsAppInput.value = defaultAdminWhatsApp;
+                    localStorage.setItem('adminWhatsApp', defaultAdminWhatsApp);
+                }
+            }
+
+            // Carregar relatórios
+            function loadReports() {
+                const sampleReservations = [
+                    { cliente: "João Silva", horario: "09:00", duracao: "2 horas", valor: "R$ 300", pagamento: "PIX", status: "confirmado" },
+                    { cliente: "Maria Santos", horario: "11:00", duracao: "1 hora", valor: "R$ 150", pagamento: "Cartão", status: "confirmado" },
+                    { cliente: "Pedro Oliveira", horario: "14:00", duracao: "3 horas", valor: "R$ 450", pagamento: "Dinheiro", status: "pendente" },
+                    { cliente: "Ana Costa", horario: "18:00", duracao: "2 horas", valor: "R$ 300", pagamento: "PIX", status: "confirmado" },
+                    { cliente: "Carlos Lima", horario: "20:00", duracao: "1 hora", valor: "R$ 150", pagamento: "Cartão", status: "confirmado" }
+                ];
+
+                reservationsList.innerHTML = '';
+                sampleReservations.forEach(reserva => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${reserva.cliente}</td>
+                        <td>${reserva.horario}</td>
+                        <td>${reserva.duracao}</td>
+                        <td>${reserva.valor}</td>
+                        <td>${reserva.pagamento}</td>
+                        <td><span class="status-badge status-${reserva.status}">${reserva.status}</span></td>
+                    `;
+                    reservationsList.appendChild(row);
+                });
+
+                todayReservations.textContent = sampleReservations.length;
+                todayRevenue.textContent = 'R$ 750';
+                occupancyRate.textContent = '68%';
+                newClients.textContent = '2';
+            }
+            
+            // Selecionar método de pagamento
+            paymentMethods.forEach(method => {
+                method.addEventListener('click', function() {
+                    paymentMethods.forEach(m => m.classList.remove('selected'));
+                    this.classList.add('selected');
+                    paymentMethodInput.value = this.dataset.method;
+                });
+            });
+            
+            // Processar formulário de reserva
+            bookingForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const selectedTimeSlot = document.querySelector('.time-slot.selected');
+                if (!selectedTimeSlot) {
+                    alert('Por favor, selecione um horário disponível.');
+                    return;
+                }
+                
+                if (!paymentMethodInput.value) {
+                    alert('Por favor, selecione uma forma de pagamento.');
+                    return;
+                }
+                
+                const formData = {
+                    field: "Campo Society Jaguari",
+                    date: dateInput.value,
+                    time: selectedTimeSlot.dataset.time,
+                    duration: document.getElementById('duration').value,
+                    name: document.getElementById('name').value,
+                    phone: document.getElementById('phone').value,
+                    email: document.getElementById('email').value,
+                    paymentMethod: paymentMethodInput.value
+                };
+                
+                const pricePerHour = 150;
+                const totalPrice = pricePerHour * parseInt(formData.duration);
+                
+                const clientMessage = `Olá, gostaria de confirmar minha reserva:%0A%0A` +
+                    `*Campo:* ${formData.field}%0A` +
+                    `*Data:* ${formData.date}%0A` +
+                    `*Horário:* ${formData.time}%0A` +
+                    `*Duração:* ${formData.duration} hora(s)%0A` +
+                    `*Valor Total:* R$ ${totalPrice}%0A` +
+                    `*Forma de Pagamento:* ${formData.paymentMethod}%0A%0A` +
+                    `*Dados Pessoais:*%0A` +
+                    `Nome: ${formData.name}%0A` +
+                    `Telefone: ${formData.phone}%0A` +
+                    `E-mail: ${formData.email}`;
+                
+                const adminWhatsApp = localStorage.getItem('adminWhatsApp') || defaultAdminWhatsApp;
+                const adminMessage = `🚨 *NOVA RESERVA* 🚨%0A%0A` +
+                    `*Campo:* ${formData.field}%0A` +
+                    `*Data:* ${formData.date}%0A` +
+                    `*Horário:* ${formData.time}%0A` +
+                    `*Duração:* ${formData.duration} hora(s)%0A` +
+                    `*Valor Total:* R$ ${totalPrice}%0A` +
+                    `*Forma de Pagamento:* ${formData.paymentMethod}%0A%0A` +
+                    `*Dados do Cliente:*%0A` +
+                    `Nome: ${formData.name}%0A` +
+                    `Telefone: ${formData.phone}%0A` +
+                    `E-mail: ${formData.email}%0A%0A` +
+                    `*Data/Hora da Reserva:* ${new Date().toLocaleString('pt-BR')}`;
+                
+                whatsappFloat.href = `https://wa.me/5511999999999?text=${clientMessage}`;
+                
+                const adminWhatsAppURL = `https://wa.me/${adminWhatsApp}?text=${adminMessage}`;
+                const adminLink = document.createElement('a');
+                adminLink.href = adminWhatsAppURL;
+                adminLink.target = '_blank';
+                adminLink.style.display = 'none';
+                document.body.appendChild(adminLink);
+                adminLink.click();
+                document.body.removeChild(adminLink);
+                
+                confirmationDetails.innerHTML = `
+                    <strong>Resumo da Reserva:</strong><br>
+                    Campo: ${formData.field}<br>
+                    Data: ${formData.date}<br>
+                    Horário: ${formData.time}<br>
+                    Duração: ${formData.duration} hora(s)<br>
+                    Valor Total: R$ ${totalPrice}<br>
+                    Forma de Pagamento: ${formData.paymentMethod}<br><br>
+                    Em instantes você receberá um link de pagamento no WhatsApp.
+                `;
+                
+                confirmationSection.classList.remove('hidden');
+                bookingForm.reset();
+                generateTimeSlots(null);
+                confirmationSection.scrollIntoView({ behavior: 'smooth' });
+            });
+            
+            // Botão para nova reserva
+            newBookingBtn.addEventListener('click', function() {
+                confirmationSection.classList.add('hidden');
+                generateTimeSlots(null);
+                document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+            });
+            
+            // Acesso ao painel admin
+            adminTab.addEventListener('click', function(e) {
+                e.preventDefault();
+                adminLoginSection.classList.remove('hidden');
+                adminLoginSection.scrollIntoView({ behavior: 'smooth' });
+            });
+            
+            // Login do admin
+            loginAdminBtn.addEventListener('click', function() {
+                const password = adminPasswordInput.value;
+                
+                if (password === adminPassword) {
+                    adminLoginSection.classList.add('hidden');
+                    adminPanelSection.classList.remove('hidden');
+                    adminPanelSection.scrollIntoView({ behavior: 'smooth' });
+                    loginError.classList.add('hidden');
+                    adminPasswordInput.value = '';
+                    loadReports();
+                } else {
+                    loginError.classList.remove('hidden');
+                }
+            });
+            
+            // Logout do admin
+            logoutAdminBtn.addEventListener('click', function() {
+                adminPanelSection.classList.add('hidden');
+                adminPasswordInput.value = '';
+            });
+            
+            // Salvar número do WhatsApp do admin
+            saveWhatsAppBtn.addEventListener('click', function() {
+                const whatsappNumber = adminWhatsAppInput.value.trim();
+                if (whatsappNumber) {
+                    localStorage.setItem('adminWhatsApp', whatsappNumber);
+                    whatsappSuccess.classList.remove('hidden');
+                    setTimeout(() => {
+                        whatsappSuccess.classList.add('hidden');
+                    }, 3000);
+                } else {
+                    alert('Por favor, digite um número válido.');
+                }
+            });
+            
+            // Inicializar
+            loadSettings();
+            generateTimeSlots(null);
+        });
+    </script>
+</body>
+</html>
